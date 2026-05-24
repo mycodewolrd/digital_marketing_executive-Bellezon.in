@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Responsive Carousel</title>
+  <link rel="icon" type="image/png" href="./gif_slides/favicon.png?v=2" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-[#02030d] overflow-hidden font-sans">
+
+  <!-- =========================
+       MAIN WRAPPER
+  ========================== -->
+
+  <div
+    class="
+      relative
+      w-full
+      h-[100dvh]
+
+      md:p-6
+      lg:p-8
+    "
+  >
+
+    <!-- =========================
+         SLIDER
+    ========================== -->
+
+    <div
+      class="
+        relative
+        w-full
+        h-full
+        overflow-hidden
+
+        md:rounded-[28px]
+      "
+    >
+
+      <!-- =========================
+           SLIDES
+      ========================== -->
+
+      <div class="slide absolute inset-0 active opacity-100 z-10 transition-opacity duration-500">
+        <img
+          src="./gif_slides/1.gif"
+          class="w-full h-full object-contain select-none pointer-events-none"
+          alt=""
+        >
+      </div>
+
+      <div class="slide absolute inset-0 opacity-0 transition-opacity duration-500">
+        <img
+          src="./gif_slides/2.gif"
+          class="w-full h-full object-contain select-none pointer-events-none"
+          alt=""
+        >
+      </div>
+
+      <div class="slide absolute inset-0 opacity-0 transition-opacity duration-500">
+        <img
+          src="./gif_slides/3.gif"
+          class="w-full h-full object-contain select-none pointer-events-none"
+          alt=""
+        >
+      </div>
+
+      <div class="slide absolute inset-0 opacity-0 transition-opacity duration-500">
+        <img
+          src="./gif_slides/4.gif"
+          class="w-full h-full object-contain select-none pointer-events-none"
+          alt=""
+        >
+      </div>
+
+      <div class="slide absolute inset-0 opacity-0 transition-opacity duration-500">
+        <img
+          src="./gif_slides/5.gif"
+          class="w-full h-full object-contain select-none pointer-events-none"
+          alt=""
+        >
+      </div>
+
+      <div class="slide absolute inset-0 opacity-0 transition-opacity duration-500">
+        <img
+          src="./gif_slides/6.gif"
+          class="w-full h-full object-contain select-none pointer-events-none"
+          alt=""
+        >
+      </div>
+
+      <div class="slide absolute inset-0 opacity-0 transition-opacity duration-500">
+        <img
+          src="./gif_slides/7.gif"
+          class="w-full h-full object-contain select-none pointer-events-none"
+          alt=""
+        >
+      </div>
+
+      <!-- =========================
+           BOTTOM UI
+      ========================== -->
+
+      <div
+        class="
+          absolute
+          bottom-[60px]
+          left-0
+          w-full
+          z-50
+
+          flex
+          flex-col
+          items-center
+          gap-4
+
+          px-4
+
+          md:bottom-6
+        "
+      >
+
+        <!-- =========================
+             CONTROLS
+        ========================== -->
+
+        <div
+          class="
+            flex
+            items-center
+            justify-center
+            gap-5
+          "
+        >
+
+          <!-- PREV -->
+
+          <button
+            id="prev"
+            class="
+              w-10
+              h-10
+
+              rounded-full
+
+              flex
+              items-center
+              justify-center
+
+              text-[22px]
+
+              transition-all
+              duration-300
+
+              backdrop-blur-md
+
+              bg-white/15
+              hover:bg-white/25
+
+              text-white
+
+              md:bg-black/10
+              md:hover:bg-black/20
+
+              md:text-black
+            "
+          >
+            ‹
+          </button>
+
+          <!-- COUNTER -->
+
+          <div
+            class="
+              text-sm
+              tracking-[4px]
+              font-medium
+
+              text-white
+
+              md:text-black
+            "
+          >
+            <span id="current">
+              1
+            </span>
+
+            /
+
+            <span id="total">
+              7
+            </span>
+          </div>
+
+          <!-- NEXT -->
+
+          <button
+            id="next"
+            class="
+              w-10
+              h-10
+
+              rounded-full
+
+              flex
+              items-center
+              justify-center
+
+              text-[22px]
+
+              transition-all
+              duration-300
+
+              backdrop-blur-md
+
+              bg-white/15
+              hover:bg-white/25
+
+              text-white
+
+              md:bg-black/10
+              md:hover:bg-black/20
+
+              md:text-black
+            "
+          >
+            ›
+          </button>
+
+        </div>
+
+        <!-- =========================
+             DOTS
+        ========================== -->
+
+        <div
+          id="dots"
+          class="
+            flex
+            items-center
+            justify-center
+            gap-2
+          "
+        ></div>
+
+        <!-- =========================
+             PROGRESS BAR
+        ========================== -->
+
+        <div
+          class="
+            w-[88%]
+            md:w-[42%]
+
+            h-[3px]
+
+            rounded-full
+            overflow-hidden
+
+            bg-white/20
+
+            md:bg-black/20
+          "
+        >
+
+          <div
+            id="progress"
+            class="
+              h-full
+              w-0
+
+              bg-white
+
+              md:bg-black
+
+              transition-all
+              duration-300
+            "
+          ></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       SCRIPT
+  ========================== -->
+
+  <script>
+
+    const slides =
+      document.querySelectorAll(".slide");
+
+    const prevBtn =
+      document.getElementById("prev");
+
+    const nextBtn =
+      document.getElementById("next");
+
+    const currentText =
+      document.getElementById("current");
+
+    const totalText =
+      document.getElementById("total");
+
+    const dotsContainer =
+      document.getElementById("dots");
+
+    const progress =
+      document.getElementById("progress");
+
+    let current = 0;
+
+    totalText.innerText =
+      slides.length;
+
+    /* =========================
+       CREATE DOTS
+    ========================== */
+
+    slides.forEach((_, index) => {
+
+      const dot =
+        document.createElement("button");
+
+      dot.className = `
+        dot
+        w-[7px]
+        h-[7px]
+        rounded-full
+        transition-all
+        duration-300
+
+        bg-white/40
+
+        md:bg-black/30
+      `;
+
+      if(index === 0){
+
+        dot.classList.remove(
+          "bg-white/40",
+          "md:bg-black/30"
+        );
+
+        dot.classList.add(
+          "bg-white",
+          "md:bg-black",
+          "w-[22px]"
+        );
+
+      }
+
+      dot.addEventListener(
+        "click",
+        () => {
+
+          current = index;
+
+          updateSlider();
+
+        }
+      );
+
+      dotsContainer.appendChild(dot);
+
+    });
+
+    const dots =
+      document.querySelectorAll(".dot");
+
+    /* =========================
+       UPDATE SLIDER
+    ========================== */
+
+    function updateSlider(){
+
+      /* Slides */
+
+      slides.forEach((slide, index) => {
+
+        if(index === current){
+
+          slide.classList.add(
+            "opacity-100",
+            "z-10"
+          );
+
+          slide.classList.remove(
+            "opacity-0"
+          );
+
+        }
+
+        else{
+
+          slide.classList.remove(
+            "opacity-100",
+            "z-10"
+          );
+
+          slide.classList.add(
+            "opacity-0"
+          );
+
+        }
+
+      });
+
+      /* Dots */
+
+      dots.forEach((dot, index) => {
+
+        dot.className = `
+          dot
+          w-[7px]
+          h-[7px]
+          rounded-full
+          transition-all
+          duration-300
+
+          bg-white/40
+
+          md:bg-black/30
+        `;
+
+        if(index === current){
+
+          dot.classList.remove(
+            "bg-white/40",
+            "md:bg-black/30"
+          );
+
+          dot.classList.add(
+            "bg-white",
+            "md:bg-black",
+            "w-[22px]"
+          );
+
+        }
+
+      });
+
+      /* Counter */
+
+      currentText.innerText =
+        current + 1;
+
+      /* Progress */
+
+      const percentage =
+        ((current + 1)
+        / slides.length) * 100;
+
+      progress.style.width =
+        percentage + "%";
+
+    }
+
+    /* =========================
+       NEXT
+    ========================== */
+
+    nextBtn.addEventListener(
+      "click",
+      () => {
+
+        current =
+          (current + 1)
+          % slides.length;
+
+        updateSlider();
+
+      }
+    );
+
+    /* =========================
+       PREV
+    ========================== */
+
+    prevBtn.addEventListener(
+      "click",
+      () => {
+
+        current =
+          (current - 1 + slides.length)
+          % slides.length;
+
+        updateSlider();
+
+      }
+    );
+
+    /* =========================
+       SWIPE SUPPORT
+    ========================== */
+
+    let startX = 0;
+    let endX = 0;
+
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+
+        startX =
+          e.touches[0].clientX;
+
+      },
+      { passive:true }
+    );
+
+    document.addEventListener(
+      "touchend",
+      (e) => {
+
+        endX =
+          e.changedTouches[0].clientX;
+
+        const diff =
+          startX - endX;
+
+        if(diff > 50){
+
+          current =
+            (current + 1)
+            % slides.length;
+
+          updateSlider();
+
+        }
+
+        else if(diff < -50){
+
+          current =
+            (current - 1 + slides.length)
+            % slides.length;
+
+          updateSlider();
+
+        }
+
+      },
+      { passive:true }
+    );
+
+    /* =========================
+       INIT
+    ========================== */
+
+    updateSlider();
+
+  </script>
+
+</body>
+</html>
